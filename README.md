@@ -2,6 +2,8 @@
 
 A simple, free, open-source landing page for a SaaS product, built with React, TypeScript and Tailwind CSS. It is frontend only: the sign-up form is simulated, so nothing is sent.
 
+**[Try the live demo](https://saas-landing-ui.demo-intoroot.workers.dev)**
+
 ![The landing page in the dark theme](screenshots/hero-dark.png)
 
 ## Features
