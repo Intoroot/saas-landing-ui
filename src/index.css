@@ -1,0 +1,132 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/geist';
+
+@custom-variant light (&:where([data-theme='light'] *));
+
+/*
+ * THEME
+ * Every color comes from the variables below. Change them here to rebrand.
+ */
+[data-theme='dark'] {
+  color-scheme: dark;
+  --canvas: #0b0b0d; /* page */
+  --raised: #17171b; /* cards, fields */
+  --sunken: #101013;
+  --hover: rgb(255 255 255 / 0.06);
+  --line: rgb(255 255 255 / 0.09);
+  --line-strong: rgb(255 255 255 / 0.17);
+  --ink: #f1f1f3;
+  --ink-soft: #b9b9c1;
+  --ink-mute: #8f8f9a;
+  --danger: #f59a92;
+  --solid: #f4f4f6; /* main button */
+  --solid-hover: #ffffff;
+  --on-solid: #111114;
+  --sky: color-mix(in srgb, var(--panel) 58%, #0b0b0d); /* big color panels */
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --canvas: #f7f7f9;
+  --raised: #ffffff;
+  --sunken: #f0f0f3;
+  --hover: rgb(20 20 30 / 0.05);
+  --line: rgb(20 20 30 / 0.1);
+  --line-strong: rgb(20 20 30 / 0.2);
+  --ink: #17171b;
+  --ink-soft: #4a4a54;
+  --ink-mute: #666671;
+  --danger: #b5342a;
+  --solid: #17171b;
+  --solid-hover: #2c2c33;
+  --on-solid: #ffffff;
+  --sky: var(--panel);
+}
+
+/* Accent: "panel" fills shapes, "text" is readable on the page. */
+[data-accent='violet'] { --panel: #5943d4; --accent-text: light-dark(#5b46d6, #a99cff); }
+[data-accent='blue'] { --panel: #2459bd; --accent-text: light-dark(#235fc4, #8db8ff); }
+[data-accent='green'] { --panel: #176848; --accent-text: light-dark(#17704f, #7fd0ae); }
+[data-accent='rose'] { --panel: #b0315d; --accent-text: light-dark(#b5305d, #f59bb7); }
+[data-accent='amber'] { --panel: #935412; --accent-text: light-dark(#8f5110, #eeb878); }
+
+@theme inline {
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --color-canvas: var(--canvas);
+  --color-raised: var(--raised);
+  --color-sunken: var(--sunken);
+  --color-hover: var(--hover);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-mute: var(--ink-mute);
+  --color-danger: var(--danger);
+  --color-solid: var(--solid);
+  --color-solid-hover: var(--solid-hover);
+  --color-on-solid: var(--on-solid);
+  --color-panel: var(--panel);
+  --color-sky: var(--sky);
+  --color-accent-text: var(--accent-text);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-canvas font-sans text-base text-ink antialiased;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button:not(:disabled), summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent-text);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--panel) 45%, transparent);
+  }
+}
+
+@utility wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 76rem;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+@utility animate-rise {
+  animation: rise 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@utility animate-window {
+  animation: window 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+}
+@keyframes window {
+  from { opacity: 0; transform: translateY(48px); }
+}
+@keyframes swell {
+  50% { transform: translateY(10px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
